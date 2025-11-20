@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FISH sayt</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+	<div class="bg-white shadow-md rounded-xl p-6 w-full max-w-md">
+
+		<!-- FISH title with tooltip -->
+		<h1 class="text-2xl font-bold mb-4 text-center relative w-fit mx-auto group cursor-pointer"
+			onclick="alert('FISH = Familya, Ism, Sharif')">
+			FISH
+			<span class="absolute left-1/2 -translate-x-1/2 top-10 
+				bg-black text-white text-sm px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 
+				transition pointer-events-none">
+				Familya, Ism, Sharif
+			</span>
+		</h1>
+
+		<input type="text" id="fio" placeholder="Ism Familya Sharif..." oninput="show()"
+			class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500 outline-none">
+
+		<div class="mt-4 space-y-2">
+			<p class="text-lg">Ism: <span class="font-semibold" id="ism"></span></p>
+			<p class="text-lg">Familya: <span class="font-semibold" id="fam"></span></p>
+			<p class="text-lg">Otasining ismi: <span class="font-semibold" id="sharif"></span></p>
+		</div>
+	</div>
+
+	<script>
+		// Bitta function — real-time FISH ajratuvchi
+		function show() {
+			let text = document.getElementById("fio").value.trim()
+			let parts = text.split(" ")
+
+			let ism = parts[0] || ""
+			let familya = parts[1] || ""
+			let sharif = parts.slice(2).join(" ")
+
+			document.getElementById("ism").innerText = ism
+			document.getElementById("fam").innerText = familya
+			document.getElementById("sharif").innerText = sharif
+		}
+	</script>
+
+</body>
+
+</html>
