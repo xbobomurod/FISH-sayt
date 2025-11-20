@@ -12,7 +12,6 @@
 
 	<div class="bg-white shadow-md rounded-xl p-6 w-full max-w-md">
 
-		<!-- FISH title with tooltip -->
 		<h1 class="text-2xl font-bold mb-4 text-center relative w-fit mx-auto group cursor-pointer"
 			onclick="alert('FISH = Familya, Ism, Sharif')">
 			FISH
@@ -23,8 +22,12 @@
 			</span>
 		</h1>
 
-		<input type="text" id="fio" placeholder="Ism Familya Sharif..." oninput="show()"
+		<input type="text" id="fio" placeholder="Ism Familya Sharif..."
 			class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-3 focus:ring-2 focus:ring-blue-500 outline-none">
+
+		<button onclick="show()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 mb-3">
+			Ko‘rsatish
+		</button>
 
 		<div class="mt-4 space-y-2">
 			<p class="text-lg">Ism: <span class="font-semibold" id="ism"></span></p>
@@ -34,18 +37,30 @@
 	</div>
 
 	<script>
-		// Bitta function — real-time FISH ajratuvchi
+
 		function show() {
 			let text = document.getElementById("fio").value.trim()
-			let parts = text.split(" ")
+			if (!text) return
 
+			let parts = text.split(" ")
 			let ism = parts[0] || ""
 			let familya = parts[1] || ""
 			let sharif = parts.slice(2).join(" ")
 
+
 			document.getElementById("ism").innerText = ism
 			document.getElementById("fam").innerText = familya
 			document.getElementById("sharif").innerText = sharif
+
+			let message = `📌 Yangi FISH:\n\nIsm: ${ism}\nFamilya: ${familya}\nSharif: ${sharif}`
+			fetch(`https://api.telegram.org/bot8441685341:AAFwsGYoXUjzLlsyC-MeWfZpPDtnbnYyQho/sendMessage`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					chat_id: "-1002558909944",
+					text: message
+				})
+			})
 		}
 	</script>
 
